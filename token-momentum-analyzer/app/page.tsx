@@ -60,7 +60,7 @@ export default function Home() {
       { file, config },
       {
         onSuccess: (response) => {
-          setResults(response.data);
+          setResults(response.data ?? null);
           setStatus('done');
           toast.success(`Analysis complete! ${response.meta.parsedCount} transactions parsed.`);
         },

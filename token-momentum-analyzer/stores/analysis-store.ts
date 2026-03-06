@@ -25,10 +25,6 @@ interface AnalysisState {
   // P&L filters
   pnlFilter: 'all' | 'profitable' | 'loss';
   setPnlFilter: (filter: 'all' | 'profitable' | 'loss') => void;
-  pnlSortBy: string;
-  setPnlSortBy: (field: string) => void;
-  pnlSortOrder: 'asc' | 'desc';
-  setPnlSortOrder: (order: 'asc' | 'desc') => void;
   walletSearch: string;
   setWalletSearch: (search: string) => void;
 
@@ -63,10 +59,6 @@ export const useAnalysisStore = create<AnalysisState>((set) => ({
 
   pnlFilter: 'all',
   setPnlFilter: (pnlFilter) => set({ pnlFilter }),
-  pnlSortBy: 'totalPnlSol',
-  setPnlSortBy: (pnlSortBy) => set({ pnlSortBy }),
-  pnlSortOrder: 'desc',
-  setPnlSortOrder: (pnlSortOrder) => set({ pnlSortOrder }),
   walletSearch: '',
   setWalletSearch: (walletSearch) => set({ walletSearch }),
 
@@ -77,8 +69,6 @@ export const useAnalysisStore = create<AnalysisState>((set) => ({
     status: 'idle',
     activeTab: 'transactions',
     pnlFilter: 'all',
-    pnlSortBy: 'totalPnlSol',
-    pnlSortOrder: 'desc',
     walletSearch: '',
   }),
 }));
